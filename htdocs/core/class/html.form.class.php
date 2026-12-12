@@ -10041,6 +10041,7 @@ class Form
 			if (getDolGlobalString('FILTER_ON_SAME_PROJECT_IN_LINKTO')) { // && local_var_post
 				$linktoelem .= '
 				<form action="#sameprojectfilter" method="post" id="sameprojectform" style="display: inline">
+				<input type="hidden" name="token" value="'.newToken().'">
 				<input type="checkbox" id="sameproject" name="sameproject" '.($same_project_filter ? 'checked' : '').'>'.$langs->trans("SameProject").'</input></form>';
 			}
 			$linktoelem .= '
