@@ -4256,6 +4256,32 @@ abstract class CommonObject
 			$this->error = $this->db->lasterror();
 			$error++;
 		}
+		// Copie automatique du projet si l'objet courant ($this) n'a pas de projet
+		if (getDolGlobalString('FILTER_ON_SAME_PROJECT_IN_LINKTO')) { // && local_var_post
+			if (!$error && empty($this->fk_project) && method_exists($this, 'setProject') && !empty($origin) && !empty($origin_id)) {
+					// Correspondance entre le type d'objet et le nom de sa table SQL
+					$mapTables = array(
+							'propal'           => 'propal',
+							'commande'         => 'commande',
+							'facture'          => 'facture',
+							'shipping'         => 'expedition',
+							'fichinter'        => 'fichinter',
+							'order_supplier'   => 'commande_fournisseur',
+							'invoice_supplier' => 'facture_fourn',
+					);
+
+					if (isset($mapTables[$origin])) {
+							$sqlProj = "SELECT fk_projet FROM " . $this->db->prefix() . $mapTables[$origin] . " WHERE rowid = " . ((int) $origin_id);
+							$resProj = $this->db->query($sqlProj);
+							if ($resProj) {
+									$objProj = $this->db->fetch_object($resProj);
+									if ($objProj && !empty($objProj->fk_projet)) {
+											$this->setProject($objProj->fk_projet);
+									}
+							}
+					}
+			}
+		}
 
 		if (!$error) {
 			$this->db->commit();
