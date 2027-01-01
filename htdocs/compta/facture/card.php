@@ -1975,6 +1975,13 @@ if (empty($reshook)) {
 						}
 
 						$object->update_price(1, 'auto', 0, $mysoc);
+						if (getDolGlobalString('INVOICE_USE_PRORATA_DISCOUNT') && GETPOSTFLOAT('prorata_rate') > 0) {
+							$result_prorata = $object->setProrataFromRate(GETPOSTFLOAT('prorata_rate'));
+							if ($result_prorata < 0) {
+								setEventMessages($object->error, $object->errors, 'errors');
+								$error++;
+							}
+						}
 
 						// Appliquer le taux de prorata saisi à la création
 						if (getDolGlobalString('INVOICE_USE_PRORATA_DISCOUNT') && GETPOSTFLOAT('prorata_rate') > 0) {
@@ -2036,6 +2043,14 @@ if (empty($reshook)) {
 					}
 
 					$object->update_price(1, 'auto', 0, $mysoc);
+					if (getDolGlobalString('INVOICE_USE_PRORATA_DISCOUNT') && GETPOSTFLOAT('prorata_rate') > 0) {
+						$result_prorata = $object->setProrataFromRate(GETPOSTFLOAT('prorata_rate'));
+						if ($result_prorata < 0) {
+							setEventMessages($object->error, $object->errors, 'errors');
+							$error++;
+						}
+					}
+
 				}
 			}
 		}
