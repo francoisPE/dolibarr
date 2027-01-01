@@ -2249,7 +2249,7 @@ if (empty($reshook)) {
 
 
 					// Link added order to created invoice
-					$nextSituationInvoice->add_object_linked($fromElement, $fromElementid, $user);
+					//$nextSituationInvoice->add_object_linked($fromElement, $fromElementid, $user);
 					
 					// create extrafields with data from create form
 					$extrafields->fetch_name_optionals_label($nextSituationInvoice->table_element);
@@ -4463,8 +4463,8 @@ if ($action == 'create') {
 			}
 
 			/* 
-			Suggest to link any new order added to the project since the last invoice */
-
+			Suggest to link any new order added to the project since the last invoice *//*
+/*
 			// First get the previous invoice
 			if ($objectsrc instanceof Facture) {
 			 	$prev_invoice = $objectsrc;
@@ -4477,7 +4477,7 @@ if ($action == 'create') {
 				}
 			}
 
-/*			// Then print the box
+			// Then print the box
 			// With no projectid or no prev_invoice, makes no sense
 			if (is_null($projectid)) {
 				dol_syslog('Create new invoice - COUFFIGNAL feat - Pas de chantier lié', LOG_INFO);
